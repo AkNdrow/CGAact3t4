@@ -2,7 +2,17 @@ import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem } from '@/types';
 import { Head, Link } from '@inertiajs/react';
 
-export default function Show({ civilization }: any) {
+interface ShowProps {
+    civilization: {
+        id: number;
+        name: string;
+        army_type: string;
+        expansion?: { name: string; release_year: number };
+        technologies: { id: number; name: string; description: string }[];
+    };
+}
+
+export default function Show({ civilization }: ShowProps) {
     const breadcrumbs: BreadcrumbItem[] = [
         { title: 'Civilizations', href: '/civilizations' },
         { title: civilization.name, href: `/civilizations/${civilization.id}` },
@@ -36,7 +46,7 @@ export default function Show({ civilization }: any) {
                         <h3 className="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-4 border-b border-gray-200 dark:border-gray-700 pb-2">Technologies (N:M Relationship)</h3>
                         {civilization.technologies.length > 0 ? (
                             <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                {civilization.technologies.map((tech: any) => (
+                                {civilization.technologies.map((tech) => (
                                     <li key={tech.id} className="bg-gray-50 dark:bg-gray-900 p-4 rounded shadow-sm">
                                         <h4 className="font-medium text-gray-900 dark:text-white">{tech.name}</h4>
                                         <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">{tech.description}</p>

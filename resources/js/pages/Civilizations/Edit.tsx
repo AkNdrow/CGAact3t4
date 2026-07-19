@@ -2,7 +2,19 @@ import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem } from '@/types';
 import { Head, useForm, Link } from '@inertiajs/react';
 
-export default function Edit({ civilization, expansions, technologies }: any) {
+interface EditProps {
+    civilization: {
+        id: number;
+        name: string;
+        army_type: string;
+        expansion_id: number;
+        technologies: { id: number }[];
+    };
+    expansions: { id: number; name: string; release_year: number }[];
+    technologies: { id: number; name: string }[];
+}
+
+export default function Edit({ civilization, expansions, technologies }: EditProps) {
     const breadcrumbs: BreadcrumbItem[] = [
         { title: 'Civilizations', href: '/civilizations' },
         { title: 'Edit ' + civilization.name, href: `/civilizations/${civilization.id}/edit` },
@@ -12,7 +24,7 @@ export default function Edit({ civilization, expansions, technologies }: any) {
         name: civilization.name,
         army_type: civilization.army_type,
         expansion_id: civilization.expansion_id,
-        technologies: civilization.technologies.map((t: any) => t.id) as number[],
+        technologies: civilization.technologies.map((t) => t.id) as number[],
     });
 
     const submit = (e: React.FormEvent) => {
@@ -57,7 +69,7 @@ export default function Edit({ civilization, expansions, technologies }: any) {
                         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Expansion (1:N)</label>
                         <select value={data.expansion_id} onChange={e => setData('expansion_id', e.target.value)} className="mt-1 block w-full rounded border-gray-300 dark:bg-gray-900 dark:border-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
                             <option value="">Select Expansion...</option>
-                            {expansions.map((exp: any) => (
+                            {expansions.map((exp) => (
                                 <option key={exp.id} value={exp.id}>{exp.name} ({exp.release_year})</option>
                             ))}
                         </select>
@@ -67,7 +79,7 @@ export default function Edit({ civilization, expansions, technologies }: any) {
                     <div>
                         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Technologies (N:M)</label>
                         <div className="grid grid-cols-2 gap-2 h-48 overflow-y-auto border border-gray-300 dark:border-gray-700 rounded p-2 bg-gray-50 dark:bg-gray-900">
-                            {technologies.map((tech: any) => (
+                            {technologies.map((tech) => (
                                 <label key={tech.id} className="flex items-center space-x-2 text-gray-700 dark:text-gray-300">
                                     <input 
                                         type="checkbox" 

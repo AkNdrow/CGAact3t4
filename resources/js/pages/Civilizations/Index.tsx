@@ -6,7 +6,17 @@ const breadcrumbs: BreadcrumbItem[] = [
     { title: 'Civilizations', href: '/civilizations' },
 ];
 
-export default function Index({ civilizations }: any) {
+interface PaginatedCivilizations {
+    data: {
+        id: number;
+        name: string;
+        army_type: string;
+        expansion?: { name: string };
+    }[];
+    links: { url: string | null; label: string; active: boolean }[];
+}
+
+export default function Index({ civilizations }: { civilizations: PaginatedCivilizations }) {
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Civilizations" />
@@ -31,7 +41,7 @@ export default function Index({ civilizations }: any) {
                                 </tr>
                             </thead>
                             <tbody>
-                                {civilizations.data.map((civ: any) => (
+                                {civilizations.data.map((civ) => (
                                     <tr key={civ.id} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
                                         <td className="px-6 py-4 font-medium text-gray-900 dark:text-white">{civ.name}</td>
                                         <td className="px-6 py-4">{civ.expansion?.name}</td>
@@ -48,7 +58,7 @@ export default function Index({ civilizations }: any) {
                     </div>
 
                     <div className="mt-4 flex gap-2 overflow-x-auto pb-4">
-                        {civilizations.links.map((link: any, i: number) => (
+                        {civilizations.links.map((link, i: number) => (
                             <Link 
                                 key={i} 
                                 href={link.url || '#'}
