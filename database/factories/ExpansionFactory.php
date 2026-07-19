@@ -2,10 +2,11 @@
 
 namespace Database\Factories;
 
+use App\Models\Expansion;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Expansion>
+ * @extends Factory<Expansion>
  */
 class ExpansionFactory extends Factory
 {
@@ -18,9 +19,9 @@ class ExpansionFactory extends Factory
     {
         return [
             'name' => $this->faker->randomElement([
-                'The Age of Kings', 'The Conquerors', 'The Forgotten', 
-                'The African Kingdoms', 'Rise of the Rajas', 
-                'Lords of the West', 'Dawn of the Dukes', 'Dynasties of India'
+                'The Age of Kings', 'The Conquerors', 'The Forgotten',
+                'The African Kingdoms', 'Rise of the Rajas',
+                'Lords of the West', 'Dawn of the Dukes', 'Dynasties of India',
             ]),
             'release_year' => $this->faker->numberBetween(1999, 2022),
         ];

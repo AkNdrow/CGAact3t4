@@ -2,10 +2,11 @@
 
 namespace Database\Factories;
 
+use App\Models\Technology;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Technology>
+ * @extends Factory<Technology>
  */
 class TechnologyFactory extends Factory
 {
@@ -25,7 +26,7 @@ class TechnologyFactory extends Factory
                 'Scale Mail Armor', 'Chain Mail Armor', 'Plate Mail Armor',
                 'Scale Barding Armor', 'Chain Barding Armor', 'Plate Barding Armor',
                 'Bloodlines', 'Husbandry', 'Squires', 'Arson',
-                'Chemistry', 'Ballistics', 'Thumb Ring', 'Parthian Tactics'
+                'Chemistry', 'Ballistics', 'Thumb Ring', 'Parthian Tactics',
             ]),
             'description' => $this->faker->sentence(),
         ];

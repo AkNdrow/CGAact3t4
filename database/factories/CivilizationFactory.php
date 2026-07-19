@@ -2,11 +2,12 @@
 
 namespace Database\Factories;
 
+use App\Models\Civilization;
 use App\Models\Expansion;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Civilization>
+ * @extends Factory<Civilization>
  */
 class CivilizationFactory extends Factory
 {
@@ -24,7 +25,7 @@ class CivilizationFactory extends Factory
                 'Aztecs', 'Mayans', 'Spanish', 'Koreans', 'Huns',
                 'Incas', 'Indians', 'Italians', 'Magyars', 'Slavs',
                 'Berbers', 'Ethiopians', 'Malians', 'Portuguese',
-                'Burmese', 'Khmer', 'Malay', 'Vietnamese'
+                'Burmese', 'Khmer', 'Malay', 'Vietnamese',
             ]),
             'army_type' => $this->faker->randomElement(['Infantry', 'Cavalry', 'Archers', 'Naval', 'Siege', 'Camel', 'Gunpowder']),
             'expansion_id' => Expansion::factory(),

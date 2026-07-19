@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Database\Factories\CivilizationFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -9,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Civilization extends Model
 {
-    /** @use HasFactory<\Database\Factories\CivilizationFactory> */
+    /** @use HasFactory<CivilizationFactory> */
     use HasFactory;
 
     protected $fillable = ['name', 'army_type', 'expansion_id'];

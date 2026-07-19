@@ -16,8 +16,9 @@ class CivilizationController extends Controller
     public function index()
     {
         $civilizations = Civilization::with('expansion')->paginate(10);
+
         return Inertia::render('Civilizations/Index', [
-            'civilizations' => $civilizations
+            'civilizations' => $civilizations,
         ]);
     }
 
@@ -60,8 +61,9 @@ class CivilizationController extends Controller
     public function show(Civilization $civilization)
     {
         $civilization->load(['expansion', 'technologies']);
+
         return Inertia::render('Civilizations/Show', [
-            'civilization' => $civilization
+            'civilization' => $civilization,
         ]);
     }
 
@@ -71,6 +73,7 @@ class CivilizationController extends Controller
     public function edit(Civilization $civilization)
     {
         $civilization->load('technologies');
+
         return Inertia::render('Civilizations/Edit', [
             'civilization' => $civilization,
             'expansions' => Expansion::all(),
@@ -108,6 +111,7 @@ class CivilizationController extends Controller
     public function destroy(Civilization $civilization)
     {
         $civilization->delete();
+
         return redirect()->route('civilizations.index')->with('success', 'Civilization deleted successfully.');
     }
 }
